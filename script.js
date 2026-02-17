@@ -1,36 +1,34 @@
-let milsec=0;
+let timerElem=document.getElementById("timer");
+let millisec=0;
 let sec=0;
 let min=0;
-let timerElem=document.getElementById("timer");
-let interval=null;
 let isTimerStarted=false;
-
+let interval=null;
 
 function start(){
     if(isTimerStarted==true){
         return;
     }
+
     isTimerStarted=true;
     interval=setInterval(function(){
-        milsec+=100;
-        if(milsec>=1000){
+        millisec+=100;
+        if(millisec>=1000){
             sec++;
-            milsec=0;
+            millisec=0;  
         }
         if(sec>=60){
             min++;
+            millisec=0;
             sec=0;
-            milsec=0;
         }
+
         let secZero=sec>9?"":"0";
         let minZero=min>9?"":"0";
-        let  time=`${minZero}${min} : ${secZero}${sec} : ${milsec}`;
+        let  time=`${minZero}${min} : ${secZero}${sec} : ${millisec}`;
         timerElem.innerText=time;
-
-
-    },100);
+    },100)
 }
-
 
 function stop(){
     clearInterval(interval);
@@ -40,7 +38,7 @@ function stop(){
 
 function reset(){
     clearInterval(interval);
-    milsec=0;
+    millisec=0;
     sec=0;
     min=0;
     let time = `00 : 00 : 000`;
@@ -49,3 +47,4 @@ function reset(){
 
 
 }
+
